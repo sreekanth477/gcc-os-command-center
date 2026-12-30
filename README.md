@@ -1,251 +1,316 @@
 # GCC-OS — Banking GCC Transition & SAFe 6.0 Command Center
 
-A governed, **hybrid multi-agent operating command center** built for banking Global Capability Centers (GCCs) executing 0-to-1 capability transitions, onshore-to-offshore Knowledge Transfer (KT), and multi-continent SAFe 6.0 Agile Release Train (ART) delivery.
+**Governed Hybrid Multi-Agent Control Plane for Banking Global Capability Center (GCC) Transitions, Knowledge Transfer (KT) Exit Gates, Cross-Continent SAFe 6.0 Delivery, and EU DORA Operational Resilience.**
 
-GCC-OS pairs a **100% deterministic governance spine** (exact `Decimal` readiness math, hard transition phase gates, four-eyes Maker-Checker enforcement, SAFe 6.0 predictability rules, and a SHA-256 hash-chained SQLite audit ledger) with **four specialized AI agents** that synthesize KT artifacts, map cross-ART dependencies, red-team optimistic "watermelon" status updates, and generate citation-backed executive briefs for the **CTO**, **CFO**, and **VP of Operations**.
+GCC-OS unifies onshore-to-offshore capability transitions and multi-continent Agile Release Train (ART) governance inside a single bank-grade control plane. It pairs a **100% deterministic Python policy spine** (`Decimal` readiness math, hard transition phase gates, four-eyes Maker-Checker separation, SAFe 6.0 committed-only predictability, and a SHA-256 hash-chained SQLite WAL audit ledger) with **four specialized collaborating AI agents** that structure shadowing notes into runbooks, rebalance cross-ART bottlenecks, red-team optimistic "watermelon" statuses, and synthesize 100% evidence-cited executive briefs for the **CTO**, **CFO**, and **VP of Operations**.
 
-> **Local Demo Mode:** Ships ready to run offline with `MOCK_LLM=true` (zero API keys required) and a pluggable OpenAI/Gemini adapter guarded by deterministic numeric fidelity verification (`numeric_fidelity_ok`). See [`PRD.md`](./PRD.md) and [`ARCHITECTURE.md`](./ARCHITECTURE.md) for the full specification.
+> **Local-Runnable Executive Portfolio Showcase (`MOCK_LLM=true` Default):** GCC-OS runs 100% offline out of the box with deterministic, repeatable agent outputs—zero external API keys or cloud accounts required. Set `MOCK_LLM=false` with `OPENAI_API_KEY` or `GEMINI_API_KEY` to activate live LLM headline polishing guarded by `numeric_fidelity_ok` (which rejects any candidate text that alters or invents a number). Full specifications live in [`PRD.md`](./PRD.md) and [`ARCHITECTURE.md`](./ARCHITECTURE.md).
 
 ---
 
-## 1. Problem Statement & Regulatory Context
+## 1. Problem Statement & 2026–2027 Regulatory Drivers
 
-Standing up or scaling a banking GCC across North America, Europe, and India routinely stalls across four operational fault lines:
+Global banks transitioning Transaction Banking, ISO 20022 Payments, Sanctions/AML, and Treasury platforms from North America and Europe headquarters to India GCCs routinely stall across four structural control gaps:
 
-1. **HQ–GCC Metric Disconnect:** Headquarters evaluates GCCs on cost variance, SLA attainment, and regulatory control health, while local squads track story points and sprint velocity—eroding executive trust even when sprints appear "green."
-2. **Unmeasured Knowledge Transfer (KT) Loss:** Runbooks for payments cut-offs, trade finance exceptions, and core batch operations transfer through ad-hoc shadowing calls. Premature onshore exit triggers production incidents and expensive rework.
-3. **Cross-Continent SAFe 6.0 Dependency Blind Spots:** Shared-service bottlenecks (InfoSec, Enterprise Architecture, Core Banking sandboxes) and timezone handoffs remain buried inside noisy trackers until they derail Planning Interval (PI) commitments.
-4. **Manual, Lagging Steering Committee Prep:** Delivery directors and RTEs lose 8–12 hours weekly reconciling Jira exports, ServiceNow incidents, and staffing trackers into static RAG decks with zero evidence traceability.
+1. **HQ–GCC Metric Disconnect:** Headquarters sponsors govern dual-running cost-of-delay, SLA attainment, and regulatory resilience, while local squads report story-point velocity and self-reported green status cards.
+2. **Unmeasured Knowledge Transfer (KT) Risk:** Batch cut-offs, payment repair queues, and mainframe extracts transfer over ad-hoc shadowing calls without objective runbook coverage, reverse-KT certification thresholds, or enforceable cutover blocks.
+3. **Cross-Continent SAFe 6.0 Dependency Blind Spots:** Shared-service bottlenecks (InfoSec sandbox approvals, CyberArk PAM onboarding, HQ DB2 schema extracts) stay hidden across time zones until they break Iteration commitments.
+4. **Manual, Lagging Steering Committee Prep:** Program directors and Release Train Engineers (RTEs) spend 8–12 hours every week reconciling spreadsheets into static SteerCo decks with inconsistent numbers across CTO, CFO, and Operations views.
 
-### 2026–2027 Banking & Governance Drivers
-- **EU DORA (Operational Resilience):** Regulators expect live operational evidence, mapped ICT dependencies, tested exit/portability readiness for intragroup hubs, and strict major-incident classification and notification SLAs (4-hour initial notice / 24-hour awareness, 72-hour intermediate, 1-month final).
-- **SAFe 6.0 Outcome Accountability:** Shifts governance from vanity velocity to the **ART Predictability Measure** (committed PI objectives only), **SAFe Flow Metrics**, live **ART Planning Boards**, and enforced **ROAM** (`Resolved`, `Owned`, `Accepted`, `Mitigated`) risk ownership.
+### 2026–2027 Regulatory & Delivery Mandates
+- **EU DORA (Digital Operational Resilience Act):** Mandates live ICT dependency mapping, tested exit/portability readiness for intragroup service hubs, disaster-recovery drill verification, and strict major-incident classification and reporting timelines (**4-hour** initial classification/notification window, **72-hour** intermediate update, and **1-month** final root-cause report).
+- **SAFe 6.0 Outcome Governance:** Replaces vanity sprint velocity with the **ART Predictability Measure** (strictly over committed PI objectives), **SAFe Flow Metrics** (Flow Velocity, Flow Time, Flow Load, Flow Efficiency), cross-ART dependency tracking, and active **ROAM** (`RESOLVED`, `OWNED`, `ACCEPTED`, `MITIGATED`) risk accountability.
 
 ---
 
 ## 2. Architectural Philosophy & Trust Boundaries
 
-Unlike bounded single-message workflows where a single-agent pipeline is optimal, banking GCC governance spans four genuinely heterogeneous domains (unstructured KT runbooks, graph-like cross-ART dependencies, adversarial telemetry critique, and persona-tailored executive reporting). GCC-OS applies **selective autonomy** with strict trust boundaries:
+Banking control planes cannot delegate compliance math or production cutover gates to probabilistic prompts. GCC-OS enforces **selective autonomy** across three hard trust boundaries:
 
-| Trust Boundary | Owner | Permitted Actions | Hard Prohibition |
+| Trust Boundary | Code Owner | Permitted Authority | Hard Prohibition |
 | :--- | :--- | :--- | :--- |
-| **Deterministic Governance Spine** | `backend/app/engine/deterministic.py` & `store.py` | Computes `Decimal` readiness & SAFe 6.0 math, blocks/permits phase gates, enforces `maker_id != checker_id`, enforces Kill Switch & Shadow Mode, writes hash-chained audit logs | Never delegates state transitions, phase gates, or compliance math to an LLM |
-| **4-Agent Reasoning Plane** | `orchestrator.py` & `agents.py` | Reads verified snapshots, extracts runbooks, maps bottlenecks, challenges `GREEN` status reports, drafts citation-backed C-suite briefs | Cannot mutate `squads.stage`, bypass failed gates, or invent uncited numbers |
-| **Ephemeral Simulation Sandbox** | `POST /api/simulator/shock` | Deep-copies SQLite state in memory, applies operational shocks, returns Baseline vs. Post-Shock deltas | Zero write access to persisted operational tables (logs 1 audit event only) |
+| **Deterministic Governance Spine** | `backend/app/engine/deterministic.py` & `backend/app/db/store.py` | Computes exact `Decimal` readiness & SAFe 6.0 predictability, evaluates hard phase gates, enforces `maker_id != checker_id`, enforces Kill Switch & Shadow Mode, writes append-only hash-chained SQLite records | Never delegates phase-gate verdicts, RAG math, or compliance thresholds to an LLM |
+| **4-Agent Reasoning Plane** | `backend/app/engine/orchestrator.py` & `backend/app/engine/agents.py` | Parses shadowing notes into 5-section runbooks, detects cross-ART bottlenecks, challenges `GREEN` watermelons, drafts cited CTO/CFO/VP Ops briefs | Cannot mutate `squad.stage`, override `BLOCKED_BY_POLICY`, or emit uncited metrics |
+| **Ephemeral Shock Sandbox** | `POST /api/simulator/shock` (`deterministic.simulate`) | Clones SQLite state via `copy.deepcopy`, applies multi-vector shocks in memory (`persisted: false`), computes Baseline vs. Post-Shock deltas & recovery actions | Zero write access to operational SQLite entity tables (appends 1 `WHAT_IF_SIMULATED` audit event only) |
 
-### High-Level System Architecture
+### System Architecture (`mermaid`)
 
-```text
-┌──────────────────────────────────────────────────────────────────────────────┐
-│                 Next.js 15 Executive Command Center (:3000)                  │
-│  [Error Boundary] [Dark/Light Theme] [Role Switcher] [Kill Switch | Shadow]  │
-│  Tabs: 1. KT & Phase Gates | 2. SAFe 6.0 ART & ROAM | 3. Risk Critic & Trace │
-│        4. C-Suite Briefs (CTO / CFO / VP Ops) | 5. Immutable Audit & Export  │
-│  Modals: [What-If Shock Simulator]  [+ Ingest Operational Update]            │
-└───────────────────────────────────┬──────────────────────────────────────────┘
-                                    │ REST / JSON
-┌───────────────────────────────────▼──────────────────────────────────────────┐
-│                    FastAPI Control Plane (:8000, Pydantic v2)                │
-│  ┌────────────────────────────────────────────────────────────────────────┐  │
-│  │           DETERMINISTIC GOVERNANCE SPINE (deterministic.py)            │  │
-│  │  • Decimal Readiness Scorer   • Hard Phase-Gate Blocker (Maker!=Check) │  │
-│  │  • SAFe 6.0 ART Predictability & Flow  • Watermelon & DORA Rule Engine │  │
-│  └───────────────────────────────┬────────────────────────────────────────┘  │
-│                                  ▼                                           │
-│  ┌────────────────────────────────────────────────────────────────────────┐  │
-│  │         4-AGENT STATEFUL SUPERVISOR ORCHESTRATOR (orchestrator.py)     │  │
-│  │  [Agent 1: KT & Runbook]   +   [Agent 2: SAFe 6.0 Capacity & Dep]      │  │
-│  │               \                             /                          │  │
-│  │                ▼                           ▼                           │  │
-│  │         [Agent 3: Adversarial SLA, DORA & Watermelon Critic]           │  │
-│  │                             │                                          │  │
-│  │                             ▼                                          │  │
-│  │         [Agent 4: CTO / CFO / VP Ops Brief Synthesizer + Citations]    │  │
-│  │  (MOCK_LLM=true default | Pluggable OpenAI/Gemini + numeric_fidelity)  │  │
-│  └───────────────────────────────┬────────────────────────────────────────┘  │
-│                                  ▼                                           │
-│   SQLite WAL Store (store.py) — Append-Only Triggers + SHA-256 Hash Chain    │
-└──────────────────────────────────────────────────────────────────────────────┘
+```mermaid
+flowchart TB
+    subgraph UI["Next.js 15 Executive Command Center (:3000)"]
+        EB["Client Error Boundary + Zero-Hydration Dark/Light Theme"]
+        BAR["Top Governance Bar: 4 KPIs | Role Switcher | Kill Switch | Shadow Mode | Reset"]
+        TABS["5 Tabs: 1. KT & Gates | 2. SAFe 6.0 & ROAM | 3. Risk Critic & Trace | 4. C-Suite Briefs | 5. Audit Ledger"]
+        MODS["Interactive Modals: What-If Shock Simulator + Live Operational Update Ingest"]
+        EB --> BAR --> TABS --> MODS
+    end
+
+    subgraph API["FastAPI Control Plane (:8000, Pydantic v2, RBAC Guard)"]
+        ROUTES["15 REST Endpoints + CORS + Read-Only Auditor Guard (HTTP 403)"]
+        SPINE["Deterministic Policy Spine (deterministic.py)\n• Decimal Readiness & Hard Phase Gates\n• Four-Eyes Maker != Checker (HTTP 400)\n• SAFe 6.0 Predictability & Flow Metrics\n• Telemetry RAG, Watermelon & DORA Rules"]
+        SIM["In-Memory Shock Sandbox\ncopy.deepcopy() -> persisted=false"]
+    end
+
+    subgraph ORCH["4-Agent Stateful Supervisor (orchestrator.py + agents.py)"]
+        A1["Agent 1: KT & Runbook Builder\n5-Section Checklist + 5 Reverse-KT Qs + Gaps"]
+        A2["Agent 2: SAFe 6.0 Capacity & Dependency Planner\nIter 1-5 + IP Load, Bottlenecks & ROAM"]
+        A3["Agent 3: Adversarial SLA, DORA & Risk Critic\nWatermelon Detector + 4-hr DORA Check + Proposal Challenge"]
+        A4["Agent 4: C-Suite Brief Synthesizer\nCTO / CFO / VP Ops + 100% Citation Tags"]
+        LLM["Pluggable LLM Adapter\nMOCK_LLM=true (default) | OpenAI | Gemini + numeric_fidelity_ok"]
+        A1 --> A3
+        A2 --> A3
+        A3 --> A4
+        LLM -.-> A4
+    end
+
+    subgraph DATA["SQLite WAL Persistence & Governance Pack (store.py + exporter.py)"]
+        DB[("SQLite WAL Store (gcc_os.db)\nentities | controls | phase_gates | runs | briefs | kt_artifacts")]
+        AUD[("Append-Only audit_events\nBEFORE UPDATE/DELETE Triggers + SHA-256 Chain")]
+        EXP["SteerCo Exporter\nJSON & Markdown Packs"]
+    end
+
+    UI <-->|"REST / JSON"| ROUTES
+    ROUTES --> SPINE
+    ROUTES --> SIM
+    ROUTES --> ORCH
+    SPINE --> DB
+    ORCH -->|"Blocked when Shadow Mode ON"| DB
+    ROUTES --> AUD
+    ORCH --> AUD
+    DB --> EXP
+    AUD --> EXP
 ```
 
 ---
 
-## 3. Deterministic Governance Rules (Non-Negotiable Invariants)
+## 3. Deterministic Governance Invariants
 
-1. **Transition Readiness Score ($R$)** *(computed with Python `Decimal`, rounded to 1 decimal)*:
-   $$R = 0.35 \cdot C_{\text{runbook}} + 0.30 \cdot P_{\text{revKT}} + 0.20 \cdot S_{\text{incident}} + 0.15 \cdot E_{\text{access}}$$
-2. **Hard Phase-Gate Matrix** (`ONBOARDING` → `SHADOW` → `REVERSE_SHADOW` → `STEADY_STATE_AUTONOMOUS`):
-   - `ONBOARDING -> SHADOW`: `env_readiness_pct >= 70` AND `fte_actual > 0`.
-   - `SHADOW -> REVERSE_SHADOW`: `readiness_score >= 70.0` AND `runbook_coverage_pct >= 75.0`.
-   - `REVERSE_SHADOW -> STEADY_STATE_AUTONOMOUS`: `readiness_score >= 85.0`, `reverse_kt_pass_pct >= 90.0`, `open_p1_blockers == 0`, AND `dora_dr_drill_passed == True`.
-   - Any failed check forces `BLOCKED_BY_POLICY` with exact failed criteria listed; AI agents cannot override it.
-3. **Four-Eyes Maker-Checker Separation:** Checker approval enforces case-insensitive `maker_id != checker_id`. Self-approval returns `HTTP 400` and logs `PHASE_GATE_SELF_APPROVAL_BLOCKED`.
-4. **SAFe 6.0 ART Predictability Measure:** Strictly excludes uncommitted PI objectives (`committed == False`), computing per-squad achievement $\min(100, \frac{\sum \text{actual\_bv}}{\sum \text{planned\_bv}} \times 100)$ averaged across the ART.
-5. **Watermelon Detection Trigger:** Automatically flags `watermelon_flagged = True` whenever `self_reported_rag == "GREEN"` while holding `readiness_score < 70.0`, `capacity_load_pct > 100%`, `open_p1_blockers > 0`, or a `CRITICAL` dependency slip `>= 7` days.
-6. **Tamper-Evident Audit Ledger:** SQLite WAL mode enforces `BEFORE UPDATE` and `BEFORE DELETE` triggers on `audit_events` plus SHA-256 hash chaining (`prev_hash -> hash`) across every recorded governance event.
-7. **Server-Enforced Kill Switch & Shadow Mode:**
-   - **Kill Switch (`ON`):** Halts LLM narrative synthesis and forces `DETERMINISTIC_ONLY` execution.
-   - **Shadow Mode (`ON`):** Executes and records the full 4-agent collaboration trace (`SHADOW_NO_MUTATION`) without altering live squad RAG statuses or ROAM risks.
+Every KPI pill, gate block, risk ticket, and executive bullet is derived from verified rules in `backend/app/engine/deterministic.py` and `backend/app/db/store.py`:
+
+1. **Exact `Decimal` Transition Readiness Formula (`compute_readiness`):**
+   $$R = \text{round}_{\text{HALF\_UP}}\!\left(0.35 \cdot C_{\text{runbook}} + 0.30 \cdot P_{\text{reverse\_kt}} + 0.20 \cdot S_{\text{shadow\_res}} + 0.15 \cdot E_{\text{env}},\; 1\right)$$
+2. **Hard Phase-Gate Policy Matrix (`evaluate_gate`):**
+   - `ONBOARDING -> SHADOW`: `env_readiness_pct >= 70.0` **AND** `fte_onboarded > 0`
+   - `SHADOW -> REVERSE_SHADOW`: `readiness_score >= 70.0` **AND** `runbook_coverage_pct >= 75.0`
+   - `REVERSE_SHADOW -> STEADY_STATE_AUTONOMOUS`: `readiness_score >= 85.0`, `reverse_kt_pass_pct >= 90.0`, `open_p1_blockers == 0`, **AND** `dora_dr_drill_passed is True`
+   - Unmet rules return `status = "BLOCKED_BY_POLICY"` with exact failed criteria; stage-skipping returns `INVALID_TRANSITION` (`HTTP 400`). Policy is re-evaluated again at Checker decision time (`HTTP 409` if telemetry degraded after Maker submission).
+3. **Four-Eyes Maker-Checker Enforcement (`check_four_eyes`):**
+   - Maker roles (`SITE_HEAD`, `RTE`) submit promotions; Checker role (`CSUITE_SPONSOR`) decides pending gates; Auditor role (`RISK_AUDIT`) is strictly read-only (`HTTP 403` + `ACCESS_DENIED_READ_ONLY`).
+   - Case-insensitive `maker_id == checker_id` is rejected with **`HTTP 400`** (`"Four-eyes violation: checker_id must differ from maker_id"`) and permanently logged as `PHASE_GATE_SELF_APPROVAL_BLOCKED`.
+4. **SAFe 6.0 ART Predictability Measure (`art_predictability`):**
+   - Strictly excludes uncommitted objectives (`committed == False`). Computes per-squad achievement $\min\!\left(100.0,\; \text{round}\!\left(\frac{\sum \text{actual\_bv}}{\sum \text{planned\_bv}} \times 100,\; 1\right)\right)$ and takes the simple average across squads in each ART (`80.3%` baseline across 12 committed objectives; 3 uncommitted objectives excluded).
+5. **Telemetry-Governed RAG & Watermelon Detector (`governed_rag`, `classify_rag_gap`):**
+   - Derives governed RAG strictly from raw telemetry (readiness `<70%` RED / `<80%` AMBER, capacity load `>110%` RED / `>100%` AMBER, SLA breach `>0.3pt` RED, open P1 blockers, `>=2` unfilled senior roles, reverse-KT `<65%` past `SHADOW`, inbound dependency slip `>=14d` RED / `>=7d` AMBER, DORA 4-hr `>240 min` or unpassed drill, shared-service bottleneck `>=3` open downstream dependencies in an iteration).
+   - Flags `watermelon_flagged = True` whenever `self_rag == "GREEN"` while governed RAG is `RED` or telemetry breaches readiness `<70%`, load `>100%`, `open_p1_blockers > 0`, or inbound `slip_days >= 7`.
+6. **Tamper-Evident Append-Only Audit Ledger (`Store`):**
+   - Runs SQLite in `WAL` mode (`PRAGMA journal_mode=WAL; PRAGMA foreign_keys=ON;`) with `BEFORE UPDATE` (`audit_no_update`) and `BEFORE DELETE` (`audit_no_delete`) triggers that abort any mutation on `audit_events`, plus SHA-256 hash chaining (`prev_hash -> hash` from `0000...0000`) verified on every `/api/audit` and SteerCo export call.
+7. **Server-Persisted Global Kill Switch & Shadow Mode:**
+   - **Kill Switch (`ON`):** Persisted in SQLite `controls`; forces `mode = "DETERMINISTIC_ONLY"`, skips all 4 agents (`SKIPPED_KILL_SWITCH`), and blocks Agent 1 synthesis during KT ingest.
+   - **Shadow Mode (`ON`):** Persisted in SQLite `controls`; executes the full 4-agent trace (`SHADOW_NO_MUTATION`) while preventing any write to persisted squad RAG statuses or ROAM risks (`mutations_applied = False`).
 
 ---
 
-## 4. Four-Agent Roster & Ephemeral What-If Shock Simulator
+## 4. Four-Agent Roster & What-If Shock Simulator
 
-| Agent | Role & Scope | Structured Deliverables |
+| Agent | Domain Responsibility | Structured Outputs & Inter-Agent Collaboration |
 | :--- | :--- | :--- |
-| **Agent 1 — KT & Runbook Builder** | Ingests raw shadowing notes or SOP updates for a target squad | 5-section Runbook Checklist, 5 Reverse-KT certification questions, severity-tagged knowledge gaps |
-| **Agent 2 — SAFe 6.0 Capacity & Dependency Planner** | Evaluates Iterations 1–5 + IP across continents and ARTs | Overcommit (`>100%`) flags, shared-service bottleneck analysis, load-leveling proposals, ROAM updates |
-| **Agent 3 — Adversarial SLA, DORA & Risk Critic** | Red-teams optimistic `GREEN` self-reports against raw telemetry and DORA 4-hr SLA readiness | Watermelon overrides (`GREEN -> RED/AMBER`), breach runway (days), concrete escalation options |
-| **Agent 4 — C-Suite Brief Synthesizer** | Generates three aligned briefs from one verified state snapshot | Tabbed **CTO**, **CFO**, and **VP Ops** briefs with verified `[ENTITY_ID \| metric]` citation tags |
+| **Agent 1 · KT & Runbook Builder** | Parses raw shadowing notes and SOP updates | 5-section Runbook Checklist (`ACCESS_ENV`, `DAILY_OPS`, `INCIDENT`, `CONTROLS`, `CHANGE`), 5 Reverse-KT certification questions with pass criteria, `HIGH`/`MEDIUM` knowledge gaps, and deterministic metric deltas (`+1.5pt` runbook coverage per captured step up to `+10pt`; `-2.0pt` shadow resolution per `HIGH` gap up to `-8pt`) |
+| **Agent 2 · SAFe 6.0 Capacity & Dependency Planner** | Evaluates Iterations `I1`–`I5` + `IP` across 3 ARTs | Flags overloaded squads (`>100%`) and shared-service bottlenecks (`SQD-06`), generates feature transfer (`TRANSFER`) and WSJF cost-of-delay sequencing (`SEQUENCE`) proposals, and proposes new `OWNED` ROAM risks |
+| **Agent 3 · Adversarial SLA, DORA & Go-Live Risk Critic** | Red-teams optimistic reporting & planner transfers | Flags `SQD-02` Watermelon (`GREEN -> RED`), audits DORA 4-hr (`<= 240 min`) incident classification readiness, **challenges** Agent 2 transfers that push receiving squads `>100%` load (`PRP-SQD-02` challenged with next-PI deferral counter-proposal), and issues `SEV-1`/`SEV-2` escalations with cutover breach runway (days) |
+| **Agent 4 · C-Suite Executive Brief Synthesizer** | Synthesizes persona-specific SteerCo narratives | Produces **CTO**, **CFO**, and **VP of Operations** briefs from the same snapshot hash with 100% machine-readable Evidence Citation Tags (e.g., `[SQD-02 \| Readiness: 68% \| Load: 114%]`) |
 
-### What-If Shock Simulator (`POST /api/simulator/shock`)
-Runs in a pure in-memory deep copy (`persisted=false`) so executives can stress-test scenarios without corrupting baseline data:
-- **Attrition Shock:** Remove senior FTEs from a squad → recalculates capacity overload, KT drop, and newly blocked phase gates.
-- **Shared-Service Delay:** Slip InfoSec or core sandbox milestones by `7–21` days → cascades across downstream ART iterations and estimates Cost-of-Delay ($ USD).
-- **P1 DORA Incident Shock:** Diverts 20% iteration capacity to incident triage and tests 4-hour DORA reporting posture.
-
----
-
-## 5. Seeded Golden Demo Scenario: "Project Meridian"
-
-Pre-loaded on startup (and restorable anytime via **Reset Demo**): **Toronto HQ & London Ops** ramping **Hyderabad & Bengaluru GCC** (**40 planned / 37 onboarded FTEs**, **3 SAFe ARTs**, **PI-2026-Q4**, **$4.8M** quarterly budget).
-
-| Squad ID | Squad & ART | Location | Stage | Self / Gov RAG | Readiness | Built-In Demo Insight |
-| :--- | :--- | :--- | :--- | :--- | :--- | :--- |
-| **`SQD-01`** | Trade LC Core (`ART-Trade`) | Hyderabad | `REVERSE_SHADOW` | `GREEN` / `GREEN` | **89.0%** | **Gate-Ready:** Passes all hard gates (`P1=0`, `DR=PASS`); ready to demo Maker-Checker promotion |
-| **`SQD-02`** | ISO 20022 Clearing (`ART-Payments`) | Hyderabad | `REVERSE_SHADOW` | `GREEN` / `RED` | **68.0%** | **Watermelon Trap:** `Reverse-KT 62%`, `Load 114%`, InfoSec slip — hard-blocked by policy |
-| **`SQD-03`** | Sanctions & AML Screening (`ART-FinCrime`) | Bengaluru | `SHADOW` | `AMBER` / `AMBER` | **74.0%** | Meets `REVERSE_SHADOW` KT threshold; carries open DORA 4-hr drill action |
-| **`SQD-04`** | Commercial Onboarding API (`ART-Channels`) | Hyderabad | `STEADY_STATE_AUTONOMOUS` | `GREEN` / `GREEN` | **94.0%** | Benchmark GCC 3.0 autonomous squad (`99.7%` SLA, `91%` predictability) |
-| **`SQD-05`** | Treasury Liquidity Engine (`ART-Payments`) | Bengaluru | `SHADOW` | `AMBER` / `RED` | **61.0%** | 2 unfilled senior roles + `+14d` Toronto mainframe schema slip |
-| **`SQD-06`** | Shared InfoSec & DevSecOps (`Shared`) | Toronto / Hyd | `STEADY_STATE_AUTONOMOUS` | `AMBER` / `AMBER` | **88.0%** | Cross-ART bottleneck blocking 3 downstream Iteration 3 features |
+### Ephemeral What-If Shock Simulator (`POST /api/simulator/shock`)
+Stress-tests single or combined shocks on an isolated `copy.deepcopy` snapshot (`persisted: false`):
+- **GCC Attrition (`-1..-6` FTEs):** Scales down squad capacity and certified Reverse-KT pool proportionally, increments unfilled senior roles, erodes committed BV delivery when overloaded, and recalculates RAG/gate blocks.
+- **Shared-Service Delay (`+7..21` days):** Cascades slip days onto every open downstream dependency from the provider squad (e.g., `SQD-06`), shifts planned iterations, erodes consumer committed BV (`1%` per slip day), and computes incremental dual-running Cost of Delay (`$ USD`).
+- **P1 DORA Major Incident:** Adds `+1` open P1 blocker, increments 30-day incident count, degrades SLA by `-0.4pt`, opens the DORA classification action clock (`OPEN_ACTION`), and immediately flips eligible gates (e.g., `SQD-01`) from `ELIGIBLE` to `BLOCKED_BY_POLICY`.
 
 ---
 
-## 6. Executive Command Center UI & Role Views
+## 5. Executive Command Center UI Showcase
 
-- **Top Governance Bar:** Live KPIs (`GCC Maturity`, `ART Predictability %`, `Avg KT Readiness %`, `RED / Watermelon Escalations`), **Role View Switcher** (`Site Head (Maker)`, `RTE (Maker)`, `C-Suite Sponsor (Checker)`, `Risk & Audit (Read-Only)`), **What-If Shock Simulator**, **`+ Ingest Update`** (3 one-click presets), **Kill Switch**, **Shadow Mode**, **Dark/Light Theme Toggle** (zero hydration mismatch), and **Reset Demo**.
-- **5 Workspace Tabs:**
-  1. **KT & Phase Gates:** Squad readiness gauges, runbook/reverse-KT checklists, policy gate matrix, and a sticky Maker-Checker approval footer.
-  2. **SAFe 6.0 ART & ROAM:** Iterations 1–5 + IP board, Capacity vs. Load visuals, ART Predictability breakdown, cross-ART dependencies, and interactive ROAM risk updates.
-  3. **Risk Critic & Agent Trace:** Watermelon alert cards, DORA/SLA escalations, and chronological Agent 1 → 4 collaboration trace.
-  4. **C-Suite Briefs:** Tabbed **CTO / CFO / VP Ops** briefs with clickable `[ENTITY_ID | metric]` citations that jump directly to the underlying squad or risk, plus one-click **SteerCo Pack (`.md` / `.json`)** downloads.
-  5. **Immutable Audit Trail:** Filterable chronological ledger displaying actor roles, deterministic gate results, and SHA-256 chain verification.
+### Tab 1 — KT & Phase Gates (`SQD-02` Watermelon Alert, Policy Matrix & Four-Eyes Footer — Dark Theme)
+![KT & Phase Gates Dark Theme](./docs/screenshots/01-kt-phase-gates-dark.png)
+
+### Tab 2 — Multi-Continent SAFe 6.0 Iteration Planning Board, Bottlenecks & ROAM (Dark Theme)
+![SAFe 6.0 ART & ROAM Board Dark Theme](./docs/screenshots/02-safe-art-roam-dark.png)
+
+### What-If Operational Shock Simulator — Baseline vs. Post-Shock Deltas (`persisted=false`)
+![What-If Shock Simulator Delta Cards](./docs/screenshots/03-shock-simulator-delta.png)
+
+### Tab 4 — Evidence-Cited C-Suite Briefs & One-Click SteerCo Pack Exporter (Light Theme)
+![C-Suite Executive Briefs Light Theme](./docs/screenshots/04-csuite-briefs-light.png)
 
 ---
 
-## 7. REST API Contract
+## 6. Seeded Golden Scenario: `Project Meridian`
 
-Interactive OpenAPI docs run locally at `http://localhost:8000/docs`.
+Pre-seeded from [`backend/data/seed_meridian.json`](./backend/data/seed_meridian.json) (and restorable anytime via **Reset Demo** or `POST /api/demo/reset`):
+- **Footprint:** Toronto HQ & London Ops Hub ramping **Hyderabad & Bengaluru GCC** (**40 planned / 37 onboarded FTEs**)
+- **SAFe 6.0 Portfolio:** **3 ARTs** (`ART-TP` Trade & Payments, `ART-FC` Financial Crime & Compliance, `ART-CT` Corporate & Treasury) · **`PI-2026-Q4`** (Active Iteration `I3`)
+- **Financials:** **\$4.80M** quarterly budget · **\$3.41M** spent (`71.0%` at `69.2%` quarter elapsed) · **\$26.0K/day** active dual-running exposure · **\$198.8K** baseline cost of delay
+- **Baseline Rollups:** GCC Maturity **`L3 Scale (69.3)`** · ART Predictability **`80.3%`** · Avg KT Readiness **`79.0%`** · **`2 RED · 1 Watermelon`**
 
-| Method | Endpoint | Description |
+| Squad ID | Squad Name | ART | Site (HQ Counterpart) | Stage | Self / Gov RAG | Readiness | Load % | Key Seeded Governance Scenario |
+| :--- | :--- | :--- | :--- | :--- | :--- | :---: | :---: | :--- |
+| **`SQD-01`** | Trade LC Core | `ART-TP` | Hyderabad (Toronto) | `REVERSE_SHADOW` | `GREEN` / `GREEN` | **89.0%** | `92.0%` | **Gate-Eligible:** `Reverse-KT 92%`, `P1=0`, `DORA DR=PASS` (`95m` classify) — ready for Four-Eyes Maker-Checker promotion to `STEADY_STATE_AUTONOMOUS` |
+| **`SQD-02`** | ISO 20022 Clearing | `ART-TP` | Hyderabad (London) | `REVERSE_SHADOW` | `GREEN` / `RED` | **68.0%** | `114.0%` | **Watermelon Trap:** `Reverse-KT 62%`, SLA `99.1% < 99.5%`, `+14d` InfoSec sandbox slip (`DEP-02`) — hard-blocked (`BLOCKED_BY_POLICY`) |
+| **`SQD-03`** | Sanctions & AML Screening | `ART-FC` | Bengaluru (London) | `SHADOW` | `AMBER` / `AMBER` | **74.0%** | `96.0%` | **Eligible for `REVERSE_SHADOW`:** `Runbook 78% >= 75%`, carries open DORA 4-hr drill action (`290m > 240m`) |
+| **`SQD-04`** | Commercial Onboarding API | `ART-CT` | Hyderabad (Toronto) | `STEADY_STATE_AUTONOMOUS` | `GREEN` / `GREEN` | **94.0%** | `88.0%` | **Autonomous Benchmark:** `$0/day` dual-run, `99.7%` SLA, `91.0%` committed PI predictability (`80m` DORA classify) |
+| **`SQD-05`** | Treasury Liquidity Engine | `ART-CT` | Bengaluru (Toronto) | `SHADOW` | `AMBER` / `RED` | **61.0%** | `95.0%` | **Optimism Gap & Blocked:** 2 unfilled senior quant roles (`5/7 FTE`), `+14d` Toronto DB2 mainframe schema slip (`DEP-04`), DORA drill `NOT_RUN` |
+| **`SQD-06`** | Shared InfoSec & DevSecOps | `ART-FC` | Toronto / Hyderabad (Toronto) | `STEADY_STATE_AUTONOMOUS` | `AMBER` / `AMBER` | **88.0%** | `104.0%` | **Shared-Service Bottleneck:** Over-allocated at `104%` and blocking 3 Iteration `I3` Trade & Payments dependencies (`DEP-01`, `DEP-02`, `DEP-03`) |
+
+---
+
+## 7. Verified REST API Contract & Repository Tree
+
+Interactive OpenAPI / Swagger UI is served at `http://localhost:8000/docs`.
+
+| Method | Route Path | Purpose & Governance Enforcement |
 | :--- | :--- | :--- |
-| `GET` | `/api/overview` | Program snapshot, deterministic KPI rollups, controls, and latest agent run |
-| `GET` | `/api/squads` | All squads with computed `Decimal` readiness scores, KT artifacts, and RAG deltas |
-| `POST` | `/api/squads/{squad_id}/kt-ingest` | Ingest shadowing notes/SOPs and execute Agent 1 (KT & Runbook Builder) |
-| `POST` | `/api/squads/{squad_id}/phase-gate/submit` | Maker submits promotion; runs deterministic hard policy gate evaluation |
-| `POST` | `/api/phase-gates/{gate_id}/decide` | Checker approves/rejects promotion (strictly enforces `maker_id != checker_id`) |
-| `GET` | `/api/safe/board` | SAFe 6.0 ART Planning Board (Features, Capacity vs. Load, Predictability, Dependencies, ROAM) |
-| `PATCH` | `/api/safe/risks/{risk_id}` | Update ROAM status, owner, or mitigation plan with audit logging |
-| `POST` | `/api/orchestrator/run` | Execute full 4-Agent orchestration pipeline (with optional live ingest payload) |
-| `POST` | `/api/simulator/shock` | Run isolated in-memory What-If Shock Simulation (Baseline vs. Post-Shock deltas) |
-| `GET` | `/api/briefs/latest` | Retrieve latest citation-backed CTO, CFO, and VP Ops executive briefs |
-| `GET` / `POST` | `/api/controls` | Read or toggle `kill_switch`, `shadow_mode`, and deterministic threshold policies |
-| `GET` | `/api/audit` | Retrieve append-only hash-chained audit trail |
-| `GET` | `/api/export/steerco?format=json\|md` | Download complete Steering Committee Governance Pack (`JSON` or `Markdown`) |
-| `POST` | `/api/demo/reset` | Reset SQLite database and re-seed Project Meridian |
+| `GET` | `/api/health` | Liveness probe returning active `llm_adapter` and `mock_llm` status |
+| `GET` | `/api/overview` | Program metadata, 4 executive KPIs, budget/cost-of-delay, controls, squad summaries, pending gates |
+| `GET` | `/api/squads` | Full deterministic squad telemetry, readiness breakdown, Agent 1 KT artifacts, and phase-gate history |
+| `POST` | `/api/squads/{squad_id}/kt-ingest` | Ingest `KT_NOTES` (Agent 1), `DEPENDENCY_SLIP`, or `P1_INCIDENT` (`AUTO` classifier supported; `403` for `RISK_AUDIT`) |
+| `POST` | `/api/squads/{squad_id}/phase-gate/submit` | Maker (`SITE_HEAD` / `RTE`) submits transition gate; evaluates hard policy (`PENDING_CHECKER` or `BLOCKED_BY_POLICY`) |
+| `POST` | `/api/phase-gates/{gate_id}/decide` | Checker (`CSUITE_SPONSOR`) approves/rejects gate; enforces `maker_id != checker_id` (`HTTP 400`) & re-verifies policy (`HTTP 409`) |
+| `GET` | `/api/safe/board` | Iterations `I1`–`I5` + `IP` board, Capacity vs. Load %, Flow Metrics, ART Predictability, dependencies, ROAM risks & proposals |
+| `PATCH` | `/api/safe/risks/{risk_id}` | Update ROAM status (`RESOLVED`, `OWNED`, `ACCEPTED`, `MITIGATED`) and owner with immutable audit record |
+| `POST` | `/api/orchestrator/run` | Execute 4-Agent Stateful Supervisor workflow (server-enforced Kill Switch & Shadow Mode) |
+| `GET` | `/api/orchestrator/latest` | Retrieve latest persisted orchestrator run, 6-step trace, and agent outputs |
+| `POST` | `/api/simulator/shock` | Run isolated in-memory What-If Shock Simulation (`attrition`, `shared_service_delay`, `p1_incident`; `persisted: false`) |
+| `GET` | `/api/briefs/latest` | Retrieve latest CTO, CFO, and VP Operations briefs with validated `[ENTITY_ID \| metric]` citation tags |
+| `GET` | `/api/controls` | Read server-persisted `kill_switch` and `shadow_mode` flags with actor/timestamp metadata |
+| `POST` | `/api/controls` | Toggle `kill_switch` or `shadow_mode` (`403` for `RISK_AUDIT`; logs `CONTROL_*_ON/OFF` audit events) |
+| `GET` | `/api/audit` | Query append-only `audit_events` (`action`, `actor_id`, `entity_id`, `limit`) + live SHA-256 chain verification |
+| `GET` | `/api/export/steerco?format=json\|md` | Download complete SteerCo Governance Pack as `JSON` or `Markdown` attachment |
+| `POST` | `/api/demo/reset` | Rebuild SQLite tables from `seed_meridian.json`, parse seed KT artifacts, and run bootstrap orchestration |
 
----
-
-## 8. Repository Structure
+### Repository Tree
 
 ```text
 gcc-os-command-center/
-├── PRD.md                           # Full Product Requirements Document
-├── ARCHITECTURE.md                  # Consolidated System Architecture Blueprint
-├── AGENTS.md                        # Workspace engineering & governance invariants
-├── README.md
+├── PRD.md                                  # Product Requirements Document (FR-1..FR-6)
+├── ARCHITECTURE.md                         # Consolidated System Architecture Blueprint
+├── AGENTS.md                               # Workspace engineering & verification rules
+├── README.md                               # Executive portfolio showcase & runbook
+├── .gitignore                              # Excludes .venv, node_modules, .next, .next-dev, *.db, .env*
+├── docs/
+│   └── screenshots/                        # Verified UI showcase captures
+│       ├── 01-kt-phase-gates-dark.png
+│       ├── 02-safe-art-roam-dark.png
+│       ├── 03-shock-simulator-delta.png
+│       └── 04-csuite-briefs-light.png
 ├── backend/
-│   ├── requirements.txt
+│   ├── requirements.txt                    # FastAPI, Uvicorn, Pydantic v2, HTTPX, Pytest
 │   ├── pytest.ini
-│   ├── data/seed_meridian.json      # Project Meridian golden fixtures
+│   ├── data/
+│   │   └── seed_meridian.json              # Project Meridian 6-squad, 3-ART golden dataset
 │   ├── app/
-│   │   ├── main.py                  # FastAPI control plane & REST routes
-│   │   ├── config.py                # MOCK_LLM, CORS & LLM provider settings
-│   │   ├── models/schemas.py        # Pydantic v2 domain & API contracts
-│   │   ├── db/store.py              # SQLite WAL store + SHA-256 append-only triggers
+│   │   ├── main.py                         # FastAPI control plane & REST endpoints
+│   │   ├── config.py                       # Environment configuration (MOCK_LLM=true default)
+│   │   ├── models/
+│   │   │   └── schemas.py                  # Pydantic v2 request & RBAC contracts
+│   │   ├── db/
+│   │   │   └── store.py                    # SQLite WAL store + append-only SHA-256 audit ledger
 │   │   └── engine/
-│   │       ├── deterministic.py     # Decimal math, hard phase gates, SAFe 6.0 & shock logic
-│   │       ├── agents.py            # 4 specialized agents + numeric_fidelity_ok guard
-│   │       ├── orchestrator.py      # Stateful supervisor graph + Kill Switch / Shadow Mode
-│   │       └── exporter.py          # SteerCo JSON & Markdown governance pack generator
-│   └── tests/                       # 18 pytest tests covering TC-01..TC-10
+│   │       ├── deterministic.py            # Decimal readiness, hard phase gates, SAFe 6.0 & shock engine
+│   │       ├── agents.py                   # Agents 1-4 + OpenAI/Gemini adapters + numeric_fidelity_ok
+│   │       ├── orchestrator.py             # Stateful Supervisor + Kill Switch & Shadow Mode enforcement
+│   │       └── exporter.py                 # SteerCo Pack JSON & Markdown generator
+│   └── tests/
+│       ├── conftest.py
+│       ├── test_deterministic.py           # TC-01, TC-02, TC-04, TC-06 pure spine tests
+│       ├── test_agents.py                  # TC-05 Watermelon, Agent 1/2/3/4 & numeric_fidelity tests
+│       └── test_api.py                     # TC-03, TC-06..TC-10 REST, RBAC & SQLite trigger tests
 └── frontend/
-    ├── next.config.ts               # Isolated .next-dev dev output via PHASE_DEVELOPMENT_SERVER
-    ├── app/                         # App Router layout (zero-hydration theme init), globals.css, page.tsx
-    ├── components/                  # Workbench, TopGovernanceBar, 5 Tab views, 2 Modals, ErrorBoundary
-    └── lib/                         # Typed FastAPI client & TypeScript contracts
+    ├── package.json                        # Next.js 15.5, React 19, TypeScript 5, Tailwind CSS v4, Lucide
+    ├── next.config.ts                      # PHASE_DEVELOPMENT_SERVER -> .next-dev build isolation
+    ├── eslint.config.mjs
+    ├── app/
+    │   ├── layout.tsx                      # suppressHydrationWarning + pre-paint gcc-os-theme script
+    │   ├── globals.css                     # WCAG AA Dark & Light institutional slate design tokens
+    │   └── page.tsx                        # Root ErrorBoundary + Workbench mount
+    ├── components/
+    │   ├── ErrorBoundary.tsx               # Client crash recovery boundary
+    │   ├── Workbench.tsx                   # State coordinator across 5 tabs & 2 modals
+    │   ├── TopGovernanceBar.tsx            # Program KPIs, Role Switcher, Controls & Theme Toggle
+    │   ├── Badges.tsx                      # RAG, Watermelon, Stage, ROAM & SVG ReadinessGauge
+    │   ├── TabKtGates.tsx                  # Tab 1: KT checklists, gate matrix & Four-Eyes sticky footer
+    │   ├── TabSafeBoard.tsx                # Tab 2: Iter 1-5+IP board, Load SVG chart, Predictability & ROAM
+    │   ├── TabRiskTrace.tsx                # Tab 3: Watermelon cards, DORA 4-hr table, Escalations & Trace
+    │   ├── TabBriefs.tsx                   # Tab 4: CTO/CFO/VP Ops briefs, citation jump & SteerCo downloads
+    │   ├── TabAudit.tsx                    # Tab 5: SHA-256 verified filterable audit ledger
+    │   ├── ShockSimulatorModal.tsx         # Counterfactual What-If Shock Simulator modal
+    │   └── IngestUpdateModal.tsx           # 3 golden presets + live operational update ingest modal
+    └── lib/
+        ├── types.ts                        # End-to-end TypeScript domain contracts
+        └── api.ts                          # Typed REST client (NEXT_PUBLIC_API_BASE, default :8000)
 ```
 
 ---
 
-## 9. Local Setup & Verification
+## 8. Two-Terminal Local Quick Start & Verification
 
 ### Prerequisites
-- Python 3.12+
-- Node.js 18+ & npm
+- **Python 3.12+**
+- **Node.js 20+** and **npm**
 
-### 1. Start the FastAPI Backend (`:8000`)
+### Terminal 1 — FastAPI Control Plane (`http://localhost:8000`)
 ```powershell
-cd backend
-py -m venv .venv
+cd D:\gcc-os-command-center\backend
+py -3.12 -m venv .venv
 .\.venv\Scripts\Activate.ps1
 pip install -r requirements.txt
 $env:MOCK_LLM = "true"
 uvicorn app.main:app --reload --port 8000
 ```
 
-Run the automated backend verification suite (**18 passed**, covering `TC-01`–`TC-10`):
+### Terminal 2 — Next.js 15 Executive UI (`http://localhost:3000`)
 ```powershell
-cd backend
-.\.venv\Scripts\python.exe -m pytest -q
-```
-
-### 2. Start the Next.js 15 Command Center (`:3000`)
-```powershell
-cd frontend
+cd D:\gcc-os-command-center\frontend
 npm install
 npm run dev -- --port 3000
 ```
+Open **`http://localhost:3000`** in your browser (`NEXT_PUBLIC_API_BASE` defaults to `http://localhost:8000`).
 
-Verify the production build (zero TypeScript/ESLint errors, isolated from `.next-dev`):
+> **Dev vs. Build Isolation:** `frontend/next.config.ts` inspects `PHASE_DEVELOPMENT_SERVER` so `npm run dev` writes to `.next-dev/` while `npm run build` writes to `.next/`—preventing production builds from ever corrupting a running dev server.
+
+### Mandatory Verification Commands
+
+**1. Backend Governance & Multi-Agent Test Suite (`18 passed`, covering `TC-01`–`TC-10`):**
 ```powershell
-cd frontend
+cd D:\gcc-os-command-center\backend
+.\.venv\Scripts\python.exe -m pytest -q
+```
+
+**2. Frontend TypeScript, ESLint & Production Build Check:**
+```powershell
+cd D:\gcc-os-command-center\frontend
 npm run build
 ```
 
-Open **`http://localhost:3000`** in your browser (`NEXT_PUBLIC_API_URL` defaults to `http://localhost:8000`).
-
 ---
 
-## 10. Target KPIs & Enterprise Bank Production Roadmap
+## 9. Target GCC Balanced Scorecard KPIs & Enterprise Production Topology
 
-### GCC Balanced Scorecard Impact Targets
-| Pillar | KPI | Manual GCC Baseline | Target with GCC-OS |
+### Balanced Scorecard Transformation Targets
+| Governance Pillar | Core Metric | Manual GCC Baseline | Target with GCC-OS |
 | :--- | :--- | :--- | :--- |
-| **Transition Velocity** | `SHADOW` → verified `STEADY_STATE` | 6–9 months | **3.5–5 months** (-35%) |
-| **Delivery & Flow (SAFe 6.0)** | ART Predictability Measure | 62–70% | **80–90%** |
-| **Risk & Control (DORA)** | Undetected "watermelon" risks at Go-Live | 3–4 per PI | **0** (100% pre-gate detection) |
-| **Governance Efficiency** | Weekly SteerCo & C-Suite prep time | 8–12 hrs/week | **< 1.5 hrs/week** (-85%) |
-| **Financial Visibility** | Cost-of-Delay & FTE ramp variance lag | Monthly | **Real-time per PI Iteration** |
+| **Transition Velocity** | `SHADOW` → verified `STEADY_STATE_AUTONOMOUS` | 6–9 months | **3.5–5 months** (`-35%` dual-run burn) |
+| **SAFe 6.0 Delivery** | ART Predictability Measure (committed BV) | 62–70% | **80–90%** (`80.3%` Meridian baseline) |
+| **Operational Resilience (DORA)** | Undetected "watermelon" squads reaching cutover | 3–4 per PI | **0** (`100%` pre-gate interception) |
+| **SteerCo Productivity** | Weekly C-Suite & SteerCo pack preparation effort | 8–12 hrs/week | **< 1.5 hrs/week** (one-click `.md`/`.json`) |
+| **Financial Control** | Cost-of-Delay & dual-running variance visibility | Monthly lagging | **Real-time per dependency slip day** |
 
-### Local Showcase vs. Tier-1 Bank Production Topology
-| Layer | Local Showcase (MVP) | Enterprise Bank Production Target |
+### Local Portfolio Showcase vs. Tier-1 Bank Production Topology
+| Control Plane Layer | Local Portfolio Showcase (This Repo) | Tier-1 Bank Enterprise Deployment |
 | :--- | :--- | :--- |
-| **Identity & Access** | UI Role Switcher + backend `maker_id != checker_id` | Entra ID / Okta SSO + OIDC JWT + enterprise RBAC |
-| **System Connectors** | Seeded `seed_meridian.json` + `+ Ingest` modal | Live API sync from Jira / Jira Align, ServiceNow, Confluence, Workday HRIS, FinOps |
-| **Database & Audit** | SQLite (WAL) + SHA-256 hash-chained `audit_events` | HA PostgreSQL + WORM storage / SIEM streaming (Splunk / Sentinel) for 7-year DORA retention |
-| **LLM Gateway** | `MOCK_LLM=true` or OpenAI/Gemini adapter | Private AI Gateway (Azure OpenAI / Vertex AI VPC-SC) with PII redaction & token caps |
-| **Observability** | Built-in Agent Trace UI & structured logs | OpenTelemetry tracing, Prometheus SLA alerts & SR 11-7 model risk monitoring |
+| **Identity & Four-Eyes RBAC** | UI Role View Switcher + server `maker_id != checker_id` & `RISK_AUDIT` `403` guard | Microsoft Entra ID / Okta OIDC JWT claims + PAM hardware-backed Checker sign-off |
+| **Telemetry Connectors** | Seeded `seed_meridian.json` + live `+ Ingest Update` modal | Event-driven ingestion from Jira Align, ServiceNow P1/SLA feeds, Control-M, CyberArk & Workday |
+| **Persistence & Audit WORM** | SQLite WAL + `BEFORE UPDATE/DELETE` triggers + SHA-256 hash chain | HA PostgreSQL + immutable WORM object lock (S3/Azure) + Splunk/Sentinel SIEM streaming (7-yr DORA retention) |
+| **LLM & Model Risk (SR 11-7)** | `MOCK_LLM=true` deterministic mode + optional OpenAI/Gemini with `numeric_fidelity_ok` | Private VPC AI Gateway (Azure OpenAI / Vertex AI) with DLP PII scrubbing, prompt audit logging & SR 11-7 controls |
+| **Observability** | Built-in 6-step Agent Collaboration Trace & latency telemetry | OpenTelemetry distributed traces, Prometheus DORA 4-hr breach alerts & PagerDuty routing |
 
 ---
 
