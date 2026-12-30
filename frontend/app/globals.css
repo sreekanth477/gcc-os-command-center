@@ -1,53 +1,117 @@
 @import "tailwindcss";
 
+/* ==========================================================================
+   GCC-OS Institutional Design System (3-Layer Tokens: Surface / Ink / Status)
+   90% neutral monochrome restraint; saturated accents strictly semantic.
+   ========================================================================== */
+
 :root,
 html[data-theme="dark"] {
-  --bg-app: #080d17;
-  --bg-surface: #0f172a;
-  --bg-elevated: #162033;
-  --bg-subtle: #1e293b;
-  --border-subtle: #243248;
-  --border-strong: #334563;
-  --text-primary: #f1f5f9;
+  /* 3-Tier Surface Hierarchy (Obsidian Dark) */
+  --bg-canvas: #090c12;
+  --bg-rail: #0c1018;
+  --bg-panel: #111622;
+  --bg-elevated: #171e2e;
+  --bg-subtle: #1f293d;
+
+  /* 1px Hairline Borders */
+  --border-hairline: rgba(255, 255, 255, 0.08);
+  --border-strong: rgba(255, 255, 255, 0.16);
+
+  /* Ink Hierarchy (WCAG AA >= 4.5:1 verified) */
+  --text-primary: #f8fafc;
   --text-secondary: #cbd5e1;
   --text-muted: #94a3b8;
-  --accent: #38bdf8;
-  --accent-strong: #0284c7;
-  --accent-soft: rgba(56, 189, 248, 0.14);
-  --green-fg: #34d399;
-  --green-bg: rgba(16, 185, 129, 0.15);
-  --green-border: rgba(52, 211, 153, 0.4);
+
+  /* Primary Action (Indigo) */
+  --indigo-solid: #4f46e5;
+  --indigo-hover: #6366f1;
+  --indigo-fg: #a5b4fc;
+  --indigo-bg: rgba(99, 102, 241, 0.14);
+  --indigo-border: rgba(129, 140, 248, 0.32);
+
+  /* Semantic Status: Emerald (Pass / Autonomous) */
+  --emerald-fg: #34d399;
+  --emerald-bg: rgba(16, 185, 129, 0.12);
+  --emerald-border: rgba(52, 211, 153, 0.3);
+
+  /* Semantic Status: Amber (Caution / Shadow / Bottleneck) */
   --amber-fg: #fbbf24;
-  --amber-bg: rgba(245, 158, 11, 0.16);
-  --amber-border: rgba(251, 191, 36, 0.42);
-  --red-fg: #f87171;
-  --red-bg: rgba(239, 68, 68, 0.16);
-  --red-border: rgba(248, 113, 113, 0.45);
+  --amber-bg: rgba(245, 158, 11, 0.12);
+  --amber-border: rgba(251, 191, 36, 0.32);
+
+  /* Semantic Status: Rose (Red / Watermelon / Blocked) */
+  --rose-fg: #fb7185;
+  --rose-bg: rgba(244, 63, 94, 0.13);
+  --rose-border: rgba(251, 113, 133, 0.35);
+
+  /* Legacy alias tokens for clean compatibility */
+  --accent: var(--indigo-fg);
+  --accent-strong: var(--indigo-solid);
+  --accent-soft: var(--indigo-bg);
+  --green-fg: var(--emerald-fg);
+  --green-bg: var(--emerald-bg);
+  --green-border: var(--emerald-border);
+  --red-fg: var(--rose-fg);
+  --red-bg: var(--rose-bg);
+  --red-border: var(--rose-border);
+
+  --shadow-panel: 0 1px 2px rgba(0, 0, 0, 0.35);
+  --shadow-float: 0 16px 40px rgba(0, 0, 0, 0.55);
   color-scheme: dark;
 }
 
 html[data-theme="light"] {
-  --bg-app: #f1f5f9;
-  --bg-surface: #ffffff;
+  /* 3-Tier Surface Hierarchy (Alabaster Light) */
+  --bg-canvas: #f8fafc;
+  --bg-rail: #f1f5f9;
+  --bg-panel: #ffffff;
   --bg-elevated: #f8fafc;
   --bg-subtle: #e2e8f0;
-  --border-subtle: #cbd5e1;
-  --border-strong: #94a3b8;
+
+  /* 1px Hairline Borders */
+  --border-hairline: #e2e8f0;
+  --border-strong: #cbd5e1;
+
+  /* Ink Hierarchy (WCAG AA >= 4.5:1 verified) */
   --text-primary: #0f172a;
-  --text-secondary: #1e293b;
-  --text-muted: #475569;
-  --accent: #0369a1;
-  --accent-strong: #075985;
-  --accent-soft: rgba(3, 105, 161, 0.11);
-  --green-fg: #047857;
-  --green-bg: rgba(5, 150, 105, 0.12);
-  --green-border: rgba(4, 120, 87, 0.35);
+  --text-secondary: #334155;
+  --text-muted: #64748b;
+
+  /* Primary Action (Indigo) */
+  --indigo-solid: #4f46e5;
+  --indigo-hover: #4338ca;
+  --indigo-fg: #4338ca;
+  --indigo-bg: rgba(79, 70, 229, 0.08);
+  --indigo-border: rgba(79, 70, 229, 0.25);
+
+  /* Semantic Status: Emerald */
+  --emerald-fg: #047857;
+  --emerald-bg: rgba(5, 150, 105, 0.08);
+  --emerald-border: rgba(4, 120, 87, 0.25);
+
+  /* Semantic Status: Amber */
   --amber-fg: #b45309;
-  --amber-bg: rgba(217, 119, 6, 0.12);
-  --amber-border: rgba(180, 83, 9, 0.35);
-  --red-fg: #b91c1c;
-  --red-bg: rgba(220, 38, 38, 0.11);
-  --red-border: rgba(185, 28, 28, 0.38);
+  --amber-bg: rgba(217, 119, 6, 0.09);
+  --amber-border: rgba(180, 83, 9, 0.26);
+
+  /* Semantic Status: Rose */
+  --rose-fg: #be123c;
+  --rose-bg: rgba(225, 29, 72, 0.08);
+  --rose-border: rgba(190, 18, 60, 0.26);
+
+  --accent: var(--indigo-fg);
+  --accent-strong: var(--indigo-solid);
+  --accent-soft: var(--indigo-bg);
+  --green-fg: var(--emerald-fg);
+  --green-bg: var(--emerald-bg);
+  --green-border: var(--emerald-border);
+  --red-fg: var(--rose-fg);
+  --red-bg: var(--rose-bg);
+  --red-border: var(--rose-border);
+
+  --shadow-panel: 0 1px 2px rgba(15, 23, 42, 0.04);
+  --shadow-float: 0 16px 36px rgba(15, 23, 42, 0.14);
   color-scheme: light;
 }
 
@@ -56,33 +120,70 @@ html[data-theme="light"] {
 }
 
 body {
-  background-color: var(--bg-app);
+  background-color: var(--bg-canvas);
   color: var(--text-primary);
-  font-family: "Inter", "Segoe UI", -apple-system, BlinkMacSystemFont, Roboto, sans-serif;
+  font-family: var(--font-sans), "Inter", -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
   margin: 0;
-  line-height: 1.45;
+  line-height: 1.5;
+  font-feature-settings: "cv02", "cv03", "cv04", "cv11";
 }
 
 code,
 pre,
 .font-mono {
-  font-family: "JetBrains Mono", "Cascadia Code", "Consolas", ui-monospace, monospace;
+  font-family: var(--font-mono), "JetBrains Mono", "Cascadia Code", "Consolas", ui-monospace, monospace;
+  font-variant-numeric: tabular-nums;
 }
 
-.panel {
-  background-color: var(--bg-surface);
-  border: 1px solid var(--border-subtle);
+.tabular-nums {
+  font-variant-numeric: tabular-nums;
+}
+
+/* Institutional Surface Primitives */
+.surface-panel {
+  background-color: var(--bg-panel);
+  border: 1px solid var(--border-hairline);
   border-radius: 0.625rem;
+  box-shadow: var(--shadow-panel);
 }
 
-.panel-elevated {
+.surface-elevated {
   background-color: var(--bg-elevated);
-  border: 1px solid var(--border-subtle);
+  border: 1px solid var(--border-hairline);
   border-radius: 0.5rem;
 }
 
-.ring-highlight {
-  outline: 2px solid var(--accent);
+/* Accessible keyboard focus indicator */
+button:focus-visible,
+a:focus-visible,
+select:focus-visible,
+input:focus-visible,
+textarea:focus-visible {
+  outline: 2px solid var(--indigo-fg);
   outline-offset: 2px;
-  box-shadow: 0 0 0 4px var(--accent-soft);
+}
+
+.ring-highlight {
+  outline: 2px solid var(--indigo-fg);
+  outline-offset: 2px;
+  box-shadow: 0 0 0 4px var(--indigo-bg);
+}
+
+@keyframes drawer-in {
+  from {
+    transform: translateX(100%);
+  }
+  to {
+    transform: translateX(0);
+  }
+}
+
+.animate-drawer-in {
+  animation: drawer-in 180ms cubic-bezier(0.16, 1, 0.3, 1);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .animate-drawer-in {
+    animation: none;
+  }
 }

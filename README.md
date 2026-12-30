@@ -233,16 +233,18 @@ gcc-os-command-center/
     │   └── page.tsx                        # Root ErrorBoundary + Workbench mount
     ├── components/
     │   ├── ErrorBoundary.tsx               # Client crash recovery boundary
-    │   ├── Workbench.tsx                   # State coordinator across 5 tabs & 2 modals
-    │   ├── TopGovernanceBar.tsx            # Program KPIs, Role Switcher, Controls & Theme Toggle
+    │   ├── Workbench.tsx                   # App shell coordinator across SidebarRail, 5 views & 2 drawers
+    │   ├── SidebarRail.tsx                 # Fixed left navigation rail, program card & SHA-256 status
+    │   ├── TopHeaderBar.tsx                # 56px header bar, Role Switcher & Governance Controls popover
+    │   ├── ExecutiveKpiStrip.tsx           # 4-KPI executive strip with target threshold markers
     │   ├── Badges.tsx                      # RAG, Watermelon, Stage, ROAM & SVG ReadinessGauge
-    │   ├── TabKtGates.tsx                  # Tab 1: KT checklists, gate matrix & Four-Eyes sticky footer
-    │   ├── TabSafeBoard.tsx                # Tab 2: Iter 1-5+IP board, Load SVG chart, Predictability & ROAM
-    │   ├── TabRiskTrace.tsx                # Tab 3: Watermelon cards, DORA 4-hr table, Escalations & Trace
-    │   ├── TabBriefs.tsx                   # Tab 4: CTO/CFO/VP Ops briefs, citation jump & SteerCo downloads
-    │   ├── TabAudit.tsx                    # Tab 5: SHA-256 verified filterable audit ledger
-    │   ├── ShockSimulatorModal.tsx         # Counterfactual What-If Shock Simulator modal
-    │   └── IngestUpdateModal.tsx           # 3 golden presets + live operational update ingest modal
+    │   ├── TabKtGates.tsx                  # View 1: Master-detail KT checklists, gate matrix & Four-Eyes footer
+    │   ├── TabSafeBoard.tsx                # View 2: 100% capacity threshold chart, Iter 1-5+IP & ROAM
+    │   ├── TabRiskTrace.tsx                # View 3: Watermelon comparison, DORA 4-hr table & 6-node timeline
+    │   ├── TabBriefs.tsx                   # View 4: Editorial C-Suite memo, citation chips & SteerCo exports
+    │   ├── TabAudit.tsx                    # View 5: SHA-256 verified institutional audit ledger
+    │   ├── ShockSimulatorModal.tsx         # Right-hand What-If Shock Simulator slide-over drawer
+    │   └── IngestUpdateModal.tsx           # Right-hand 3-preset operational update slide-over drawer
     └── lib/
         ├── types.ts                        # End-to-end TypeScript domain contracts
         └── api.ts                          # Typed REST client (NEXT_PUBLIC_API_BASE, default :8000)

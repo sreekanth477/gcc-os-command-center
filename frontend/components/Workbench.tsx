@@ -1,15 +1,7 @@
 "use client";
 
 import React, { useCallback, useEffect, useState } from "react";
-import {
-  BookOpenCheck,
-  Briefcase,
-  CheckCircle2,
-  FileClock,
-  Kanban,
-  ShieldAlert,
-  XCircle,
-} from "lucide-react";
+import { CheckCircle2, X, XCircle } from "lucide-react";
 import { api, ApiError } from "@/lib/api";
 import type {
   AuditEvent,
@@ -22,7 +14,9 @@ import type {
   SquadDetail,
 } from "@/lib/types";
 import { ROLE_OPTIONS } from "@/lib/types";
-import { TopGovernanceBar } from "./TopGovernanceBar";
+import { SidebarRail, type TabId } from "./SidebarRail";
+import { TopHeaderBar } from "./TopHeaderBar";
+import { ExecutiveKpiStrip } from "./ExecutiveKpiStrip";
 import { TabKtGates } from "./TabKtGates";
 import { TabSafeBoard } from "./TabSafeBoard";
 import { TabRiskTrace } from "./TabRiskTrace";
@@ -31,7 +25,28 @@ import { TabAudit } from "./TabAudit";
 import { ShockSimulatorModal } from "./ShockSimulatorModal";
 import { IngestUpdateModal } from "./IngestUpdateModal";
 
-type TabId = "kt" | "safe" | "critic" | "briefs" | "audit";
+const VIEW_META: Record<TabId, { title: string; subtitle: string }> = {
+  kt: {
+    title: "Knowledge Transfer & Hard Phase Gates",
+    subtitle: "Deterministic readiness math, Agent 1 runbooks & Four-Eyes promotions",
+  },
+  safe: {
+    title: "SAFe 6.0 ART Planning & ROAM Governance",
+    subtitle: "Iteration swimlanes (I1–I5 + IP), 100% capacity thresholds & ROAM risks",
+  },
+  critic: {
+    title: "Adversarial Risk Critic & 4-Agent Trace",
+    subtitle: "Telemetry Watermelon overrides, EU DORA 4-hr SLA & supervisor trace",
+  },
+  briefs: {
+    title: "C-Suite Steering Committee Briefs",
+    subtitle: "CTO, CFO & VP Ops narratives with 100% deterministic evidence citations",
+  },
+  audit: {
+    title: "Immutable SHA-256 Audit Ledger",
+    subtitle: "SQLite WAL append-only ledger with cryptographic hash-chain verification",
+  },
+};
 
 export function Workbench() {
   const [theme, setTheme] = useState<"dark" | "light">("dark");
@@ -61,7 +76,6 @@ export function Workbench() {
   const [shockOpen, setShockOpen] = useState(false);
   const [ingestOpen, setIngestOpen] = useState(false);
 
-  // Sync initial theme from pre-paint attribute without hydration mismatch
   useEffect(() => {
     const attr = document.documentElement.getAttribute("data-theme");
     if (attr === "light" || attr === "dark") {
@@ -135,7 +149,12 @@ export function Workbench() {
         actor_role: role.actor_role,
       });
       await refreshAll();
-      notify("ok", `${key === "kill_switch" ? "Global Kill Switch" : "Shadow Mode"} → ${nextVal ? "ON" : "OFF"}`);
+      notify(
+        "ok",
+        `${key === "kill_switch" ? "Global Kill Switch" : "Shadow Mode"} set to ${
+          nextVal ? "ON" : "OFF"
+        }`
+      );
     } catch (e) {
       const msg = e instanceof ApiError ? `${e.status}: ${e.message}` : String(e);
       notify("err", msg);
@@ -152,7 +171,10 @@ export function Workbench() {
       });
       await refreshAll();
       setSelectedSquadId("SQD-01");
-      notify("ok", `Project Meridian reset to golden seed (${res.squads} squads, run ${res.bootstrap_run_id})`);
+      notify(
+        "ok",
+        `Project Meridian reset to golden seed (${res.squads} squads, run ${res.bootstrap_run_id})`
+      );
     } catch (e) {
       const msg = e instanceof ApiError ? `${e.status}: ${e.message}` : String(e);
       notify("err", msg);
@@ -175,9 +197,9 @@ export function Workbench() {
 
   if (loading && !overview) {
     return (
-      <div className="min-h-screen flex items-center justify-center p-6">
-        <div className="panel p-6 text-sm font-mono text-[var(--text-secondary)]">
-          Initializing GCC-OS Control Plane & Deterministic Policy Spine...
+      <div className="min-h-dvh flex items-center justify-center p-6">
+        <div className="surface-panel px-6 py-4 text-xs font-mono text-[var(--text-secondary)]">
+          Initializing GCC-OS Control Plane &amp; Deterministic Policy Spine...
         </div>
       </div>
     );
@@ -185,19 +207,21 @@ export function Workbench() {
 
   if (error && !overview) {
     return (
-      <div className="min-h-screen flex items-center justify-center p-6">
-        <div className="panel max-w-lg w-full p-6 space-y-3">
-          <h1 className="text-base font-bold text-[var(--red-fg)]">
+      <div className="min-h-dvh flex items-center justify-center p-6">
+        <div className="surface-panel max-w-lg w-full p-6 space-y-3">
+          <h1 className="text-sm font-bold text-[var(--rose-fg)]">
             Backend Control Plane Unreachable
           </h1>
           <p className="text-xs text-[var(--text-secondary)]">
-            Ensure FastAPI is running on <code className="font-mono">http://localhost:8000</code>.
+            Ensure FastAPI is listening on <code className="font-mono">http://localhost:8000</code>.
           </p>
-          <pre className="panel-elevated p-2.5 text-xs font-mono text-[var(--red-fg)]">{error}</pre>
+          <pre className="surface-elevated p-2.5 text-xs font-mono text-[var(--rose-fg)]">
+            {error}
+          </pre>
           <button
             type="button"
             onClick={() => void refreshAll()}
-            className="px-3.5 py-1.5 rounded bg-[var(--accent-strong)] text-white text-xs font-semibold cursor-pointer"
+            className="px-3.5 py-1.5 rounded-md bg-[var(--indigo-solid)] text-white text-xs font-semibold cursor-pointer"
           >
             Retry Connection
           </button>
@@ -208,156 +232,118 @@ export function Workbench() {
 
   if (!overview || !board) return null;
 
-  const tabs: { id: TabId; label: string; icon: React.ReactNode; badge?: string }[] = [
-    {
-      id: "kt",
-      label: "1. KT & Phase Gates",
-      icon: <BookOpenCheck className="w-4 h-4" />,
-      badge:
-        overview.pending_gates.length > 0
-          ? `${overview.pending_gates.length} PENDING`
-          : `${overview.kpis.gate_eligible_count} ELIGIBLE`,
-    },
-    {
-      id: "safe",
-      label: "2. SAFe 6.0 ART & ROAM",
-      icon: <Kanban className="w-4 h-4" />,
-      badge: `${board.risks.length} RISKS`,
-    },
-    {
-      id: "critic",
-      label: "3. Risk Critic & Agent Trace",
-      icon: <ShieldAlert className="w-4 h-4" />,
-      badge: `${overview.kpis.watermelon_count} WATERMELON`,
-    },
-    {
-      id: "briefs",
-      label: "4. C-Suite Briefs",
-      icon: <Briefcase className="w-4 h-4" />,
-      badge: "CTO · CFO · OPS",
-    },
-    {
-      id: "audit",
-      label: "5. Immutable Audit Trail",
-      icon: <FileClock className="w-4 h-4" />,
-      badge: `${auditChain.length}`,
-    },
-  ];
+  const meta = VIEW_META[tab];
 
   return (
-    <div className="min-h-screen flex flex-col">
-      <TopGovernanceBar
+    <div className="min-h-dvh flex flex-col lg:flex-row bg-[var(--bg-canvas)]">
+      {/* Left Fixed Navigation Rail */}
+      <SidebarRail
+        activeTab={tab}
+        onSelectTab={setTab}
         overview={overview}
-        role={role}
-        onRoleChange={setRole}
+        riskCount={board.risks.length}
+        auditCount={auditChain.length}
+        auditValid={auditChain.valid}
         theme={theme}
         onToggleTheme={toggleTheme}
-        onOpenShock={() => setShockOpen(true)}
-        onOpenIngest={() => setIngestOpen(true)}
-        onToggleKillSwitch={() => void handleToggleControl("kill_switch")}
-        onToggleShadowMode={() => void handleToggleControl("shadow_mode")}
-        onResetDemo={() => void handleResetDemo()}
-        busy={busy}
       />
 
-      <main className="max-w-[1600px] w-full mx-auto px-4 py-4 flex-1 space-y-4">
-        {/* Toast feedback banner */}
-        {toast && (
-          <div
-            role="status"
-            className={`p-3 rounded-lg border flex items-center justify-between gap-3 text-xs ${
-              toast.kind === "ok"
-                ? "bg-[var(--green-bg)] border-[var(--green-border)] text-[var(--green-fg)]"
-                : "bg-[var(--red-bg)] border-[var(--red-border)] text-[var(--red-fg)]"
-            }`}
-          >
-            <div className="flex items-center gap-2 font-medium">
-              {toast.kind === "ok" ? (
-                <CheckCircle2 className="w-4 h-4 shrink-0" />
-              ) : (
-                <XCircle className="w-4 h-4 shrink-0" />
-              )}
-              <span>{toast.msg}</span>
-            </div>
-            <button
-              type="button"
-              onClick={() => setToast(null)}
-              className="font-mono text-[11px] underline cursor-pointer"
+      {/* Right Main App Shell */}
+      <div className="flex-1 min-w-0 flex flex-col">
+        <TopHeaderBar
+          title={meta.title}
+          subtitle={meta.subtitle}
+          controls={overview.controls}
+          role={role}
+          onRoleChange={setRole}
+          theme={theme}
+          onToggleTheme={toggleTheme}
+          onOpenShock={() => setShockOpen(true)}
+          onOpenIngest={() => setIngestOpen(true)}
+          onToggleKillSwitch={() => void handleToggleControl("kill_switch")}
+          onToggleShadowMode={() => void handleToggleControl("shadow_mode")}
+          onResetDemo={() => void handleResetDemo()}
+          busy={busy}
+        />
+
+        <main className="flex-1 px-6 py-4 space-y-4 max-w-[1440px] w-full mx-auto">
+          {/* Accessible Live Feedback Banner */}
+          {toast && (
+            <div
+              role="status"
+              aria-live="polite"
+              className={`px-4 py-2.5 rounded-lg border flex items-center justify-between gap-3 text-xs ${
+                toast.kind === "ok"
+                  ? "bg-[var(--emerald-bg)] border-[var(--emerald-border)] text-[var(--emerald-fg)]"
+                  : "bg-[var(--rose-bg)] border-[var(--rose-border)] text-[var(--rose-fg)]"
+              }`}
             >
-              dismiss
-            </button>
-          </div>
-        )}
-
-        {/* 5 Workspace Tabs Navigation */}
-        <nav aria-label="Workspace Tabs" className="flex flex-wrap gap-2 border-b border-[var(--border-subtle)] pb-2.5">
-          {tabs.map((t) => {
-            const active = tab === t.id;
-            return (
-              <button
-                key={t.id}
-                type="button"
-                onClick={() => setTab(t.id)}
-                className={`inline-flex items-center gap-2 px-3.5 py-2 rounded-md text-xs font-semibold border transition cursor-pointer ${
-                  active
-                    ? "bg-[var(--accent-soft)] border-[var(--accent)] text-[var(--accent)]"
-                    : "bg-[var(--bg-surface)] border-[var(--border-subtle)] text-[var(--text-secondary)] hover:border-[var(--border-strong)]"
-                }`}
-              >
-                {t.icon}
-                <span>{t.label}</span>
-                {t.badge && (
-                  <span className="px-1.5 py-0.2 rounded text-[10px] font-mono bg-[var(--bg-elevated)] border border-[var(--border-subtle)]">
-                    {t.badge}
-                  </span>
+              <div className="flex items-center gap-2 font-medium min-w-0">
+                {toast.kind === "ok" ? (
+                  <CheckCircle2 className="w-4 h-4 shrink-0" aria-hidden="true" />
+                ) : (
+                  <XCircle className="w-4 h-4 shrink-0" aria-hidden="true" />
                 )}
+                <span className="truncate">{toast.msg}</span>
+              </div>
+              <button
+                type="button"
+                onClick={() => setToast(null)}
+                aria-label="Dismiss notification"
+                className="p-1 rounded hover:opacity-80 cursor-pointer shrink-0"
+              >
+                <X className="w-3.5 h-3.5" aria-hidden="true" />
               </button>
-            );
-          })}
-        </nav>
+            </div>
+          )}
 
-        {/* Active Tab View */}
-        {tab === "kt" && (
-          <TabKtGates
-            squads={squads}
-            selectedSquadId={selectedSquadId}
-            onSelectSquad={setSelectedSquadId}
-            highlightedId={highlightedId}
-            role={role}
-            onRefresh={refreshAll}
-            onNotify={notify}
-          />
-        )}
-        {tab === "safe" && (
-          <TabSafeBoard
-            board={board}
-            highlightedId={highlightedId}
-            role={role}
-            onRefresh={refreshAll}
-            onNotify={notify}
-          />
-        )}
-        {tab === "critic" && (
-          <TabRiskTrace
-            run={latestRun}
-            squads={squads}
-            controls={overview.controls}
-            role={role}
-            onJumpCitation={handleJumpCitation}
-            onRefresh={refreshAll}
-            onNotify={notify}
-          />
-        )}
-        {tab === "briefs" && (
-          <TabBriefs
-            brief={brief}
-            budget={overview.budget}
-            onJumpCitation={handleJumpCitation}
-          />
-        )}
-        {tab === "audit" && <TabAudit events={auditEvents} chain={auditChain} />}
-      </main>
+          {/* 4-KPI Executive Strip */}
+          <ExecutiveKpiStrip kpis={overview.kpis} budget={overview.budget} />
 
+          {/* Active Workspace View */}
+          {tab === "kt" && (
+            <TabKtGates
+              squads={squads}
+              selectedSquadId={selectedSquadId}
+              onSelectSquad={setSelectedSquadId}
+              highlightedId={highlightedId}
+              role={role}
+              onRefresh={refreshAll}
+              onNotify={notify}
+            />
+          )}
+          {tab === "safe" && (
+            <TabSafeBoard
+              board={board}
+              highlightedId={highlightedId}
+              role={role}
+              onRefresh={refreshAll}
+              onNotify={notify}
+            />
+          )}
+          {tab === "critic" && (
+            <TabRiskTrace
+              run={latestRun}
+              squads={squads}
+              controls={overview.controls}
+              role={role}
+              onJumpCitation={handleJumpCitation}
+              onRefresh={refreshAll}
+              onNotify={notify}
+            />
+          )}
+          {tab === "briefs" && (
+            <TabBriefs
+              brief={brief}
+              budget={overview.budget}
+              onJumpCitation={handleJumpCitation}
+            />
+          )}
+          {tab === "audit" && <TabAudit events={auditEvents} chain={auditChain} />}
+        </main>
+      </div>
+
+      {/* Contextual Right-Hand Slide-Over Drawers */}
       <ShockSimulatorModal
         open={shockOpen}
         onClose={() => setShockOpen(false)}

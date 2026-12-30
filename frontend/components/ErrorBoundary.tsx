@@ -24,17 +24,17 @@ export class ErrorBoundary extends React.Component<
   render() {
     if (this.state.hasError) {
       return (
-        <div className="min-h-screen flex items-center justify-center p-6">
-          <div className="panel max-w-lg w-full p-6 space-y-4">
+        <div className="min-h-dvh flex items-center justify-center p-6">
+          <div className="surface-panel max-w-lg w-full p-6 space-y-4">
             <div className="flex items-center gap-3">
-              <AlertTriangle className="w-6 h-6 text-[var(--red-fg)] shrink-0" />
-              <h1 className="text-lg font-semibold">GCC-OS Workbench Boundary Triggered</h1>
+              <AlertTriangle className="w-5 h-5 text-[var(--rose-fg)] shrink-0" />
+              <h1 className="text-base font-semibold">GCC-OS Workbench Boundary Triggered</h1>
             </div>
-            <p className="text-sm text-[var(--text-secondary)]">
-              The client Error Boundary caught an unhandled rendering exception while preserving
-              backend deterministic state.
+            <p className="text-xs text-[var(--text-secondary)]">
+              The client Error Boundary caught a rendering exception while preserving backend
+              deterministic SQLite state.
             </p>
-            <pre className="panel-elevated p-3 text-xs font-mono overflow-x-auto text-[var(--red-fg)]">
+            <pre className="surface-elevated p-3 text-xs font-mono overflow-x-auto text-[var(--rose-fg)]">
               {this.state.errorMessage}
             </pre>
             <button
@@ -43,9 +43,9 @@ export class ErrorBoundary extends React.Component<
                 this.setState({ hasError: false, errorMessage: "" });
                 window.location.reload();
               }}
-              className="inline-flex items-center gap-2 px-4 py-2 rounded-md text-sm font-medium bg-[var(--accent-strong)] text-white hover:opacity-90 cursor-pointer"
+              className="inline-flex items-center gap-2 px-4 py-2 rounded-md text-xs font-semibold bg-[var(--indigo-solid)] text-white hover:bg-[var(--indigo-hover)] cursor-pointer"
             >
-              <RotateCcw className="w-4 h-4" />
+              <RotateCcw className="w-3.5 h-3.5" />
               Reload Command Center
             </button>
           </div>
